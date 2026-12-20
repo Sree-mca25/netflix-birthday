@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! | Birthflix</title>
+
+    <!-- Google Fonts (Netflix-style Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons (Play, Info, Volume icons-kaga) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Namma CSS File -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Audio Files (Netflix Ta-dum & Background Music) -->
+    <audio id="tudum-sound" src="assets/audio/tudum.mp3"></audio>
+    <audio id="bg-music" src="assets/audio/bg-music.mp3" loop></audio>
+
+    <!-- ==========================================
+       SECTION 1: "WHO'S WATCHING?" PROFILE SCREEN
+       ========================================== -->
+    <section id="profile-screen" class="profile-screen">
+        <div class="profile-container">
+            <h1 class="profile-heading">Who's watching?</h1>
+
+            <div class="profiles-list">
+                <!-- Birthday Person Profile (Idha click panna main page open aagum) -->
+                <div class="profile-card" id="enter-btn">
+                    <div class="profile-img-box">
+                        <img src="assets/images/WhatsApp Image 2026-12-19 at 1.39.38 PM.jpeg" alt="Birthday Star">
+                    </div>
+                    <!-- Unga friend/partner name-a inga mathunga -->
+                    <p class="profile-name">Afzal⭐</p>
+                </div>
+
+                <!-- Optional: Friends Profile (Venumna vekkalam, illana remove pannidalam) -->
+                <!-- Besties Profile -->
+                <div class="profile-card guest-profile">
+                    <div class="profile-img-box">
+                        <img src="assets/images/WhatsApp Image 2026-12-19 at 1.59.31 PM.jpeg" alt="Friends">
+                    </div>
+                    <p class="profile-name">Besties</p>
+                </div>
+            </div>
+
+            <p class="profile-hint">Click on your profile to unlock the surprise!</p>
+        </div>
+    </section>
+
+    <!-- ==========================================
+       SECTION 2: MAIN NETFLIX HOME SCREEN
+       ========================================== -->
+    <main id="main-content" class="hidden">
+
+        <!-- Navbar -->
+        <nav id="navbar" class="navbar">
+            <div class="nav-left">
+                <!-- Netflix style logo (Per-a mathikalam) -->
+                <a href="#" class="logo">BIRTHFLIX</a>
+                <ul class="nav-links">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#memories">Memories</a></li>
+                    <li><a href="#wishes">Wishes</a></li>
+                    <li><a href="#bloopers">Bloopers</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-right">
+                <!-- Music Mute / Unmute Button -->
+                <button id="music-toggle" class="icon-btn" title="Mute/Unmute Music">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+                <img src="assets/images/WhatsApp Image 2026-12-19 at 1.39.38 PM.jpeg" alt="Profile" class="nav-avatar">
+            </div>
+        </nav>
+
+        <!-- Hero Banner (Main Big Photo) -->
+        <!-- Hero Banner (Main Big Photo) -->
+        <header id="hero" class="hero"
+            style="background-image: url('assets/images/Curious Baby on a Blue Blanket.png');">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <div class="badge">
+                    <span class="n-letter">N</span>
+                    <span class="badge-text">BIRTHDAY SPECIAL</span>
+                </div>
+
+                <h1 class="hero-title">HAPPY BIRTHDAY AFZAL!</h1>
+
+                <p class="hero-desc">
+                    Celebrating another amazing season of your life! Get ready for a blockbuster year filled with
+                    laughter, adventures, and unforgettable memories.
+                </p>
+
+                <div class="hero-buttons">
+                    <button id="play-btn" class="btn btn-play">
+                        <i class="fa-solid fa-play"></i> Play
+                    </button>
+                    <button id="info-btn" class="btn btn-info">
+                        <i class="fa-solid fa-circle-info"></i> More Info
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Rows (Photo & Wish Carousels) -->
+        <div class="rows-container">
+
+            <!-- ROW 1: Classmates to Best Friends & Besties -->
+            <section id="memories" class="row">
+                <h2 class="row-title">We Met as Classmates, Connected as Best Friends & Besties ❤️</h2>
+
+                <!-- Top Row: 2 Wide Landscape Photos -->
+                <div class="memories-landscape-grid">
+
+                    <!-- Memory 1 -->
+                    <div class="poster-card landscape-box" data-title="Where It Started: Classmates 📚"
+                        data-message="We met as classmates and never knew we'd become each other's favorite person!"
+                        data-img="assets/images/WhatsApp Image 2026-12-19 at 1.18.29 PM.jpeg">
+                        <img src="assets/images/WhatsApp Image 2026-12-19 at 1.18.29 PM.jpeg" alt="Classmates Memory">
+                        <div class="poster-overlay">Met as Classmates</div>
+                    </div>
+
+                    <!-- Memory 2 -->
+                    <div class="poster-card landscape-box" data-title="Best Friends & Besties Forever ✨"
+                        data-message="From classmates to best friends and lifelong besties — grateful for every single laugh and memory!"
+                        data-img="assets/images/WhatsApp Image 2026-12-19 at 1.18.31 PM.jpeg">
+                        <img src="assets/images/WhatsApp Image 2026-12-19 at 1.18.31 PM.jpeg" alt="Besties Memory">
+                        <div class="poster-overlay">Best Friends & Besties</div>
+                    </div>
+
+                </div>
+
+                <!-- Bottom Row: 2 Portrait Photos -->
+                <div class="memories-portrait-grid">
+
+                    <!-- Memory 3 -->
+                    <div class="poster-card portrait-box" data-title="Best Memories Together ✨"
+                        data-message="One of my favorite moments with you! Always cherish these days."
+                        data-img="assets/images/WhatsApp Image 2026-12-19 at 1.18.34 PM (1).jpeg">
+                        <img src="assets/images/WhatsApp Image 2026-12-19 at 1.18.34 PM (1).jpeg" alt="Memory 3">
+                        <div class="poster-overlay">Favorite Moment</div>
+                    </div>
+
+                    <!-- Memory 4 -->
+                    <div class="poster-card portrait-box" data-title="Partners in Crime ❤️"
+                        data-message="No matter how much time passes, our bond stays the strongest!"
+                        data-img="assets/images/WhatsApp Image 2026-12-19 at 1.18.34 PM.jpeg">
+                        <img src="assets/images/WhatsApp Image 2026-12-19 at 1.18.34 PM.jpeg" alt="Memory 4">
+                        <div class="poster-overlay">Always Together</div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ROW 2: Special Childhood / Family Wish (Hero Style Spotlight) -->
+            <section id="wishes" class="row">
+                <!-- Title-a unga viruppam pola mathikalam -->
+                <h2 class="row-title">A Journey Full of Love ❤️</h2>
+
+                <div class="wish-spotlight">
+
+                    <!-- Left Side: Single Full View Photo -->
+                    <div class="poster-card wish-photo-card" data-title="Precious Childhood Bond ❤️"
+                        data-message="From those tiny smiles and cute hugs to today — wishing you a lifetime of happiness and love!"
+                        data-img="assets/images/WhatsApp Image 2026-12-19 at 12.48.24 PM.jpeg">
+                        <img src="assets/images/WhatsApp Image 2026-12-19 at 12.48.24 PM.jpeg" alt="Childhood Bond">
+                    </div>
+
+                    <!-- Right Side: Hero Banner Style Text -->
+                    <div class="wish-text-box">
+                        <div class="badge">
+                            <span class="n-letter">N</span>
+                            <span class="badge-text">HEARTFELT WISH</span>
+                        </div>
+
+                        <!-- Heading & Message-a ungalukku pidicha mari edit pannikonga -->
+                        <h3 class="wish-title">GROWING UP TOGETHER ✨</h3>
+
+                        <p class="wish-desc">
+                            Look how far you've come from those adorable little moments! No matter how many years pass,
+                            that innocent smile and pure heart remain the same. Wishing you endless joy, success, and
+                            love on your special day!
+                        </p>
+
+                        <span class="wish-sign">100% Pure Love • Forever Special ❤️</span>
+                    </div>
+
+                    <!-- Second Spotlight: His Family (Right below Childhood Spotlight) -->
+                    <div class="wish-spotlight family-spotlight">
+
+                        <!-- Left Side: Family Photo (Full View) -->
+                        <div class="poster-card wish-photo-card family-photo-card" data-title="His World: Family ❤️"
+                            data-message="He always says his family is the most important part of his life. Grateful for their endless love, strength, and blessings!"
+                            data-img="assets/images/WhatsApp Image 2026-12-19 at 2.38.04 PM.jpeg">
+                            <img src="assets/images/WhatsApp Image 2026-12-19 at 2.38.04 PM.jpeg" alt="Afzal's Family">
+                        </div>
+
+                        <!-- Right Side: Hero Banner Style Text -->
+                        <div class="wish-text-box">
+                            <div class="badge">
+                                <span class="n-letter">N</span>
+                                <span class="badge-text">FAMILY FIRST</span>
+                            </div>
+
+                            <h3 class="wish-title">HIS GREATEST STRENGTH ❤️</h3>
+
+                            <p class="wish-desc">
+                                He always says his family means everything to him. Behind every smile and every step
+                                forward is their unconditional love, prayers, and support. Wishing this beautiful family
+                                endless happiness and togetherness forever!
+                            </p>
+
+                            <span class="wish-sign">100% Pure Blessings • His Forever Support System ❤️</span>
+                        </div>
+
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ROW 3: Bloopers Video Tab + IG Story Moveable Quotes -->
+            <section id="bloopers" class="row">
+                <h2 class="row-title">Bloopers & Behind The Scenes 😂🎬</h2>
+
+                <div class="blooper-spotlight">
+
+                    <!-- Left Side: Single Blooper Video Tab -->
+                    <div class="blooper-video-box">
+                        <video id="blooper-video" controls playsinline>
+                            <source src="assets/videos/bloopers-video.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+
+                    <!-- Right Side: Instagram Story Style Moveable Quotes -->
+                    <div class="ig-story-box" id="ig-story-box">
+
+                        <!-- IG Story Top Bars & Profile Header -->
+                        <div class="story-top">
+                            <div class="story-bars" id="story-bars">
+                                <span class="story-bar active"></span>
+                                <span class="story-bar"></span>
+                                <span class="story-bar"></span>
+                                <span class="story-bar"></span>
+                            </div>
+
+                            <div class="story-header">
+                                <img src="assets/images/WhatsApp Image 2026-12-19 at 1.39.38 PM.jpeg" alt="Avatar"
+                                    class="story-avatar">
+                                <div class="story-user-info">
+                                    <span class="story-username">afzal_bloopers</span>
+                                    <span class="story-time">Behind the scenes • Story</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Center: Draggable / Moveable IG Quote Sticker -->
+                        <div class="story-stage">
+                            <div class="story-sticker" id="story-sticker" title="Drag me like an Instagram Story!">
+                                <span class="sticker-tag" id="sticker-tag">TAKE 1 • UNSCRIPTED 😂</span>
+                                <p class="sticker-quote" id="sticker-quote">
+                                    "No retakes, no filters — just pure, unfiltered madness & non-stop laughs!"
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Bottom: Next / Prev Story Controls -->
+                        <div class="story-controls">
+                            <button id="prev-quote" class="story-nav-btn" title="Previous Quote">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                            <span class="story-drag-hint">✨ Drag quote or tap arrows</span>
+                            <button id="next-quote" class="story-nav-btn" title="Next Quote">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with ❤️ specially for Bhai paiyaaa's Birthday • Birthflix Original</p>
+        </footer>
+    </main>
+
+    <!-- ==========================================
+       SECTION 3: MODALS (POPUPS)
+       ========================================== -->
+
+    <!-- Video Player Modal ("Play" button click panna mattum popup-la varum) -->
+    <div id="video-modal" class="modal hidden">
+        <div class="modal-content video-modal-content">
+            <button id="close-video" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+            <video id="birthday-video" controls>
+                <source src="assets/videos/birthday-video.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+    <!-- Info / Wish Modal ("More Info" or Photo Card click panna varum) -->
+    <div id="info-modal" class="modal hidden">
+        <div class="modal-content info-modal-content">
+            <button id="close-info" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+            <img id="modal-img" src="" alt="Memory Photo" class="modal-banner-img">
+            <div class="modal-body">
+                <span class="modal-tag">100% Match • Birthday Special</span>
+                <h2 id="modal-title">Title Here</h2>
+                <p id="modal-message">Message goes here...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Library (Celebration effect-kaga) -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <!-- Namma JavaScript File -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>

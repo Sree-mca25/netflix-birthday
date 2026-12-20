@@ -1,0 +1,1004 @@
+/* ==========================================
+   1. GLOBAL STYLES & VARIABLES
+   ========================================== */
+:root {
+    --bg-dark: #141414;
+    --bg-card: #181818;
+    --netflix-red: #E50914;
+    --text-white: #ffffff;
+    --text-grey: #b3b3b3;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+/* JavaScript use panni screens & modals hide panna */
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================
+   2. "WHO'S WATCHING?" PROFILE SCREEN
+   ========================================== */
+.profile-screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-dark);
+    text-align: center;
+    padding: 20px;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+.profile-heading {
+    font-size: 3rem;
+    font-weight: 500;
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+}
+
+.profiles-list {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    /* Rendu photo keela names straight line-la vara */
+    gap: 35px;
+    flex-wrap: wrap;
+}
+
+.profile-card {
+    cursor: pointer;
+    width: 240px;
+    /* Innum perusa venumna 280px or 300px kooda mathikalam */
+    transition: transform 0.3s ease;
+}
+
+.profile-img-box {
+    width: 100%;
+    height: auto;
+    /* Square-ku badhula original photo height-ku varum */
+    border-radius: 8px;
+    overflow: hidden;
+    border: 3px solid transparent;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+    background-color: #2b2b2b;
+}
+
+.profile-img-box img {
+    width: 100%;
+    height: auto;
+    /* Photo engaiyum crop aagama full-a theriyum */
+    display: block;
+}
+
+.profile-name {
+    margin-top: 12px;
+    font-size: 1.1rem;
+    color: var(--text-grey);
+    transition: color 0.3s ease;
+}
+
+/* Profile Hover Effect */
+.profile-card:hover .profile-img-box {
+    border-color: var(--text-white);
+    transform: scale(1.05);
+}
+
+.profile-card:hover .profile-name {
+    color: var(--text-white);
+    font-weight: 600;
+}
+
+.profile-hint {
+    margin-top: 45px;
+    color: #777;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================
+   3. NAVBAR
+   ========================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 18px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 10%, transparent);
+    transition: background-color 0.4s ease;
+}
+
+/* Scroll pannum pothu navbar black aagum (JS add pannum) */
+.navbar.scrolled {
+    background-color: var(--bg-dark);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: var(--netflix-red);
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 22px;
+}
+
+.nav-links a {
+    color: #e5e5e5;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--text-grey);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.icon-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--text-white);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.3s ease;
+}
+
+.icon-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.nav-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+/* ==========================================
+   4. HERO BANNER
+   ========================================== */
+.hero {
+    position: relative;
+    height: 88vh;
+    background-size: cover;
+    background-position: center top;
+    display: flex;
+    align-items: center;
+    padding: 0 4%;
+}
+
+/* Netflix-style smooth dark gradient overlay */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to top, var(--bg-dark) 4%, transparent 50%),
+        linear-gradient(to right, rgba(0, 0, 0, 0.85) 15%, transparent 75%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 620px;
+    margin-top: 40px;
+}
+
+.badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.n-letter {
+    font-family: 'Bebas Neue', sans-serif;
+    color: var(--netflix-red);
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.badge-text {
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    font-weight: 700;
+    color: #dcdcdc;
+}
+
+.hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4.5rem;
+    line-height: 1;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+.hero-desc {
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: #e5e5e5;
+    margin-bottom: 26px;
+    text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.8);
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    padding: 12px 28px;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Montserrat', sans-serif;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn:hover {
+    opacity: 0.85;
+    transform: scale(1.03);
+}
+
+.btn-play {
+    background-color: var(--text-white);
+    color: #000000;
+}
+
+.btn-info {
+    background-color: rgba(109, 109, 110, 0.75);
+    color: var(--text-white);
+}
+
+/* ==========================================
+   5. CONTENT ROWS (MEMORIES & WISHES)
+   ========================================== */
+.rows-container {
+    position: relative;
+    z-index: 5;
+    margin-top: -50px;
+    padding-bottom: 40px;
+}
+
+.row {
+    margin-bottom: 40px;
+    padding-left: 4%;
+}
+
+.row-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: #e5e5e5;
+}
+
+/* Horizontal scroll row */
+.row-posters {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding: 10px 4% 15px 0;
+    scrollbar-width: none;
+    /* Firefox scrollbar hide */
+}
+
+.row-posters::-webkit-scrollbar {
+    display: none;
+    /* Chrome/Safari scrollbar hide */
+}
+
+.poster-card {
+    position: relative;
+    flex: 0 0 auto;
+    width: 210px;
+    height: 280px;
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    background-color: var(--bg-card);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.poster-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+.poster-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 30px 12px 12px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-white);
+}
+
+/* Card Hover Zoom */
+.poster-card:hover {
+    transform: scale(1.07);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
+    z-index: 10;
+}
+
+/* Landscape Photos Fix (Cut aagama full width-la theriya) */
+.poster-card.landscape-card {
+    width: 320px;
+    height: auto;
+}
+
+.poster-card.landscape-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ==========================================
+   6. FOOTER
+   ========================================== */
+.footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: #777;
+    font-size: 0.9rem;
+    border-top: 1px solid #222;
+}
+
+/* ==========================================
+   7. MODALS (POPUPS)
+   ========================================== */
+.modal {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal-content {
+    position: relative;
+    background-color: var(--bg-card);
+    border-radius: 10px;
+    overflow: hidden;
+    width: 100%;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9);
+    animation: popIn 0.3s ease;
+}
+
+.close-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 20;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background-color: rgba(20, 20, 20, 0.85);
+    color: var(--text-white);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.2s ease;
+}
+
+.close-btn:hover {
+    background-color: var(--netflix-red);
+}
+
+/* Video Modal */
+.video-modal-content {
+    max-width: 850px;
+    background-color: #000;
+}
+
+.video-modal-content video {
+    width: 100%;
+    max-height: 80vh;
+    display: block;
+}
+
+/* Info / Wish Modal */
+.info-modal-content {
+    max-width: 550px;
+}
+
+.modal-banner-img {
+    width: 100%;
+    height: auto;
+    max-height: 360px;
+    object-fit: contain;
+    background-color: #000;
+    display: block;
+}
+
+.modal-body {
+    padding: 24px;
+}
+
+.modal-tag {
+    display: inline-block;
+    color: #46d369;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.modal-body h2 {
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+}
+
+.modal-body p {
+    color: #dcdcdc;
+    line-height: 1.6;
+    font-size: 0.98rem;
+}
+
+/* ==========================================
+   8. ANIMATIONS & MOBILE RESPONSIVE
+   ========================================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 768px) {
+    .profile-heading {
+        font-size: 2.1rem;
+    }
+
+    .profile-card {
+        width: 180px;
+        height: auto;
+    }
+
+    .profile-img-box {
+        width: 100%;
+        height: auto;
+    }
+
+    .nav-links {
+        display: none;
+        /* Mobile-la clean-a irukka menu links hide panniduvom */
+    }
+
+    .hero {
+        height: 75vh;
+    }
+
+    .hero-title {
+        font-size: 3rem;
+    }
+
+    .hero-desc {
+        font-size: 0.92rem;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+
+    .rows-container {
+        margin-top: -25px;
+    }
+
+    .poster-card {
+        width: 155px;
+        height: 215px;
+    }
+
+    .poster-card.landscape-card {
+        width: 240px;
+        height: auto;
+    }
+
+    .poster-card.portrait-full-card {
+        width: 165px;
+        height: auto;
+    }
+
+    .modal-banner-img {
+        height: 230px;
+    }
+}
+
+/* ==========================================
+   PORTRAIT MEMORIES CARDS (FULL VIEW)
+   ========================================== */
+.memories-portrait-row {
+    margin-top: 24px;
+}
+
+.poster-card.portrait-full-card {
+    width: 250px;
+    height: auto;
+}
+
+.poster-card.portrait-full-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ==========================================
+   NEAT MEMORIES ALIGNMENT (NO BLACK GAPS!)
+   ========================================== */
+/* Landscape Grid (2 Wide Cards Side-by-Side) */
+.memories-landscape-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 960px;
+    padding-right: 4%;
+    margin-bottom: 24px;
+}
+
+.poster-card.landscape-box {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2.2 / 1;
+    /* Rendume exact equal wide height-la varum */
+}
+
+.poster-card.landscape-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* Portrait Grid (2 Portrait Cards Side-by-Side) */
+.memories-portrait-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 580px;
+    padding-right: 4%;
+}
+
+.poster-card.portrait-box {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    /* Rendume equal height-la varum, faces cut aagathu */
+}
+
+.poster-card.portrait-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+}
+
+.poster-card.landscape-box:hover,
+.poster-card.portrait-box:hover {
+    transform: scale(1.03);
+}
+
+/* Mobile Alignment */
+@media (max-width: 768px) {
+    .memories-landscape-grid {
+        grid-template-columns: 1fr;
+        /* Phone-la wide photos onnu keela onnu clear-a varum */
+    }
+
+    .memories-portrait-grid {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 100%;
+        gap: 12px;
+    }
+}
+
+/* ==========================================
+   WISH SPOTLIGHT (PHOTO LEFT + HERO TEXT RIGHT)
+   ========================================== */
+.wish-spotlight {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    background: linear-gradient(135deg, #1d1d1d 0%, #141414 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 28px;
+    max-width: 960px;
+    margin-right: 4%;
+}
+
+.poster-card.wish-photo-card {
+    width: 320px;
+    height: auto;
+    flex-shrink: 0;
+    border-radius: 8px;
+}
+
+.poster-card.wish-photo-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.poster-card.wish-photo-card:hover {
+    transform: scale(1.03);
+}
+
+.wish-text-box {
+    flex: 1;
+}
+
+.wish-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.2rem;
+    line-height: 1.05;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+    color: var(--text-white);
+}
+
+.wish-desc {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #dcdcdc;
+    margin-bottom: 18px;
+}
+
+.wish-sign {
+    display: inline-block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #46d369;
+}
+
+@media (max-width: 768px) {
+    .wish-spotlight {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px;
+        gap: 22px;
+    }
+
+    .poster-card.wish-photo-card {
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+    }
+
+    .wish-title {
+        font-size: 2.3rem;
+    }
+
+    .wish-desc {
+        font-size: 0.95rem;
+    }
+}
+
+/* Family Spotlight Spacing & Landscape Width */
+.wish-spotlight.family-spotlight {
+    margin-top: 28px;
+}
+
+.poster-card.wish-photo-card.family-photo-card {
+    width: 380px;
+}
+
+@media (max-width: 768px) {
+    .poster-card.wish-photo-card.family-photo-card {
+        width: 100%;
+        max-width: 340px;
+    }
+}
+
+/* ==========================================
+   VIDEO POPUP MODAL FIX (PORTRAIT & CENTERED)
+   ========================================== */
+#video-modal.hidden {
+    display: none !important;
+}
+
+#video-modal.modal {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+#video-modal .video-modal-content {
+    position: relative;
+    width: auto;
+    max-width: 92vw;
+    background-color: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9);
+}
+
+#video-modal video {
+    width: auto;
+    max-width: 100%;
+    max-height: 85vh;
+    display: block;
+    margin: 0 auto;
+}
+
+/* ==========================================
+   BLOOPERS VIDEO TAB + IG STORY QUOTES
+   ========================================== */
+.blooper-spotlight {
+    display: flex;
+    align-items: stretch;
+    gap: 28px;
+    background: linear-gradient(135deg, #1c1c1c 0%, #141414 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 26px;
+    max-width: 960px;
+    margin-right: 4%;
+}
+
+/* Left Video Tab */
+.blooper-video-box {
+    flex: 1;
+    min-width: 280px;
+    max-width: 450px;
+    background-color: #000;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.blooper-video-box video {
+    width: 100%;
+    max-height: 460px;
+    display: block;
+    object-fit: contain;
+}
+
+/* Right IG Story Box */
+.ig-story-box {
+    flex: 1;
+    min-height: 400px;
+    border-radius: 14px;
+    background: linear-gradient(155deg, #401849 0%, #1d1424 45%, #3d1419 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.story-bars {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.story-bar {
+    flex: 1;
+    height: 3px;
+    background-color: rgba(255, 255, 255, 0.28);
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.story-bar.done {
+    background-color: rgba(255, 255, 255, 0.7);
+}
+
+.story-bar.active {
+    background-color: #ffffff;
+}
+
+.story-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.story-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top;
+    border: 2px solid #E50914;
+}
+
+.story-user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.story-username {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.story-time {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+/* Moveable Sticker Stage */
+.story-stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 15px 5px;
+}
+
+.story-sticker {
+    background-color: rgba(255, 255, 255, 0.96);
+    color: #141414;
+    padding: 18px 20px;
+    border-radius: 14px;
+    max-width: 92%;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    transition: box-shadow 0.2s ease;
+    text-align: center;
+}
+
+.story-sticker:active {
+    cursor: grabbing;
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.65);
+}
+
+.sticker-tag {
+    display: inline-block;
+    background-color: #E50914;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+.sticker-quote {
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #181818;
+}
+
+/* Controls */
+.story-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 8px;
+}
+
+.story-nav-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background-color: rgba(0, 0, 0, 0.45);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease;
+}
+
+.story-nav-btn:hover {
+    background-color: #E50914;
+    border-color: #E50914;
+}
+
+.story-drag-hint {
+    font-size: 0.76rem;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+@media (max-width: 768px) {
+    .blooper-spotlight {
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .blooper-video-box {
+        max-width: 100%;
+    }
+
+    .ig-story-box {
+        min-height: 340px;
+    }
+}
